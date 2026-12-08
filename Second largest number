@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+int main()
+{
+    int n, digit;
+    int largest = -1, second = -1;
+
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+
+    if (n < 0)
+        n = -n;
+
+    while (n > 0)
+    {
+        digit = n % 10;
+
+        if (digit > largest)
+        {
+            second = largest;
+            largest = digit;
+        }
+        else if (digit < largest && digit > second)
+        {
+            second = digit;
+        }
+
+        n = n / 10;
+    }
+
+    if (second == -1)
+        printf("Second largest digit does not exist");
+    else
+        printf("Second largest digit = %d", second);
+
+    return 0;
+}
