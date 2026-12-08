@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i;
+    int largest, secondLargest;
+    int smallest, secondSmallest;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    largest = smallest = a[0];
+    secondLargest = secondSmallest = 0;
+
+    for (i = 1; i < n; i++)
+    {
+        if (a[i] > largest)
+        {
+            secondLargest = largest;
+            largest = a[i];
+        }
+        else if (a[i] < largest &&
+                 (secondLargest == 0 || a[i] > secondLargest))
+        {
+            secondLargest = a[i];
+        }
+
+        if (a[i] < smallest)
+        {
+            secondSmallest = smallest;
+            smallest = a[i];
+        }
+        else if (a[i] > smallest &&
+                 (secondSmallest == 0 || a[i] < secondSmallest))
+        {
+            secondSmallest = a[i];
+        }
+    }
+
+    printf("Largest = %d\n", largest);
+    printf("Smallest = %d\n", smallest);
+    printf("Second Largest = %d\n", secondLargest);
+    printf("Second Smallest = %d\n", secondSmallest);
+
+    return 0;
+}
